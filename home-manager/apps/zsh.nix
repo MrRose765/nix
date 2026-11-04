@@ -43,6 +43,7 @@ in
             graph="uv run ~/src/upgrade/tools/graph.py";
             inject-trigger="uv run --with psycopg2 ~/src/upgrade/tools/inject-trigger";
             tb-cluster="uv run --project $HOME/src/traceback-clusterer --env-file=$HOME/src/traceback-clusterer/.env traceback-clusterer";
+            profile-logs="uv run ~/.local/bin/profile-upgrade-log";
 
             pg="pgcli \${CURRENT_DB}";
             hpg="harlequin -d \${CURRENT_DB}";

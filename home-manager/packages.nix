@@ -27,12 +27,13 @@ in {
     gh
     jq
     just
+    hadolint
 
     ### Apps
     protonmail-desktop
-    calibre
-    signal-desktop
-    obsidian
+    # calibre
+    # signal-desktop
+    # obsidian
     # zen-browser
     # discord
     # ferdium
@@ -61,6 +62,11 @@ in {
 
   home.file.".local/bin/odoo-pr-sync" = {
     source = ./scripts/odoo-pr-sync.sh;
+    executable = true;
+  };
+
+  home.file.".local/bin/profile-upgrade-log" = {
+    source = ./scripts/profile_upgrade_log.py;
     executable = true;
   };
 }
