@@ -16,7 +16,7 @@ in {
     autossh
     fastfetch
     btop
-    ncspot
+    # ncspot
     eza
 
     ### Development

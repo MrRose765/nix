@@ -37,7 +37,7 @@ in
             nix-gc="home-manager expire-generations '-30 days' && nix store gc";
 
             # Odoo upgrade utils
-            mydbs="psql odoo -c 'SELECT datname as mydbs FROM pg_database'";
+            mydbs="psql odoo -c \"SELECT datname AS mydbs, pg_size_pretty(pg_database_size(datname)) AS size FROM pg_database WHERE datistemplate = false ORDER BY pg_database_size(datname) DESC\"";
             clbranches="git fetch && git branch -vv | grep ': gone]' | awk '{print \$1}' | xargs git branch -D";
             mybranches="git branch -vv | grep 'cymo'" ;
             graph="uv run ~/src/upgrade/tools/graph.py";

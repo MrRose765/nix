@@ -122,3 +122,5 @@ whitelist ${HOME}/.config/gh
 
 whitelist ${HOME}/Documents/skillset
 whitelist ${HOME}/Documents/pg-llm-wiki
+whitelist ${HOME}/Documents/homefin
+whitelist ${HOME}/Documents/homefin-dev
