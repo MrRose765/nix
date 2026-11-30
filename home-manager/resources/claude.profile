@@ -124,3 +124,8 @@ whitelist ${HOME}/Documents/skillset
 whitelist ${HOME}/Documents/pg-llm-wiki
 whitelist ${HOME}/Documents/homefin
 whitelist ${HOME}/Documents/homefin-dev
+
+# ============================================================================
+# mitmproxy CA — proxy env vars are set by the `claude` shell alias, not here
+# ============================================================================
+whitelist ${HOME}/.mitmproxy

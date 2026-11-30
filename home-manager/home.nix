@@ -48,5 +48,18 @@
         Install.WantedBy = [ "default.target" ];
     };
 
+    systemd.user.services.github-jail-proxy = {
+        Unit = {
+            Description = "mitmproxy enforcing GitHub read-only allowlist for Claude sandbox";
+            After = [ "network.target" ];
+        };
+        Service = {
+            ExecStart = "${pkgs.mitmproxy}/bin/mitmdump --listen-host 127.0.0.1 --listen-port 8080 --set connection_strategy=lazy --set block_global=false -s ${./scripts/github-jail-addon.py}";
+            Restart = "always";
+            RestartSec = 5;
+        };
+        Install.WantedBy = [ "default.target" ];
+    };
+
     programs.home-manager.enable = true; # let HM manage itself
 }

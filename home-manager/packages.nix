@@ -27,7 +27,8 @@ in {
     gh
     jq
     just
-    hadolint
+    # hadolint # TODO: uncomment when fixes in nixpkgs
+    mitmproxy
 
     ### Apps
     protonmail-desktop
@@ -58,6 +59,7 @@ in {
   '';
 
   xdg.configFile."firejail/claude.profile".source = resources/claude.profile;
+  xdg.configFile."firejail/claude-netfilter.conf".source = resources/claude-netfilter.conf;
   xdg.configFile."firejail/code.profile".source = resources/code.profile;
 
   home.file.".local/bin/odoo-pr-sync" = {
