@@ -59,7 +59,6 @@ in {
   '';
 
   xdg.configFile."firejail/claude.profile".source = resources/claude.profile;
-  xdg.configFile."firejail/claude-netfilter.conf".source = resources/claude-netfilter.conf;
   xdg.configFile."firejail/code.profile".source = resources/code.profile;
 
   home.file.".local/bin/odoo-pr-sync" = {
@@ -69,6 +68,11 @@ in {
 
   home.file.".local/bin/profile-upgrade-log" = {
     source = ./scripts/profile_upgrade_log.py;
+    executable = true;
+  };
+
+  home.file.".local/bin/battery" = {
+    source = ./scripts/battery.sh;
     executable = true;
   };
 }
