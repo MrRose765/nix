@@ -28,9 +28,12 @@ GITHUB_HOSTS = {
 ALLOWED_REPOS = {
     "odoo/upgrade",
     "odoo/odoo",
+    "odoo-dev/odoo",
     "odoo/enterprise",
+    "odoo-dev/enterprise",
     "odoo/industry",
     "odoo/upgrade-util",
+    "odoo-dev/upgrade-util",
     "odoo/upgrade-ci",
     "mrrose765/odup"
 }
