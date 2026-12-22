@@ -61,5 +61,14 @@
         Install.WantedBy = [ "default.target" ];
     };
 
+    # The TrackPoint drifts and sends the cursor to a corner: disable it at login (X11 only)
+    xdg.configFile."autostart/disable-trackpoint.desktop".text = ''
+        [Desktop Entry]
+        Type=Application
+        Name=Disable TrackPoint
+        Exec=${pkgs.xinput}/bin/xinput disable "TPPS/2 Elan TrackPoint"
+        X-GNOME-Autostart-enabled=true
+    '';
+
     programs.home-manager.enable = true; # let HM manage itself
 }
