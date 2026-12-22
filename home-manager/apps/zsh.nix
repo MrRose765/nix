@@ -31,6 +31,11 @@ in
             ll="eza -l --icons --git --group-directories-first";
             la="eza -la --icons --git --group-directories-first";
 
+            # system utils
+            allupd="echo 'Enter your session laptop password'; sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y && flatpak update -y && sudo snap refresh && sudo biosupd";
+            fixupd="echo 'Enter your session laptop password'; sudo dpkg --configure -a; sudo apt --fix-broken install";
+            serialnumber="sudo dmidecode -s system-serial-number";
+
             # nix utils
             nix-switch="nix run nixpkgs#home-manager -- switch --flake ~/nix/#odoo";
             nix-update="nix flake update --flake ~/nix && nix-switch";
